@@ -1,0 +1,39 @@
+.site-brand {
+  display: flex; align-items: center; gap: .55rem;
+}
+.site-brand > span {
+  width: .72rem; height: .72rem; border-radius: 50%;
+  background: var(--red); box-shadow: .23rem .2rem 0 var(--yellow);
+}
+.site-brand strong { font: 900 1.1rem/1 var(--serif) }
+.site-brand small { margin-left: .35rem; color: var(--blue); font: 500 .62rem var(--mono) }
+.eyebrow { color: var(--blue); font: 500 .7rem/1 var(--mono); letter-spacing: .16em }
+.dock {
+  position: fixed; z-index: 9; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom));
+  display: flex; width: min(17rem, 100% - 1.5rem); padding: .3rem;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ink) 21%, transparent); border-radius: 999px;
+  box-shadow: 0 .65rem 1.8rem rgba(26,26,46,.09);
+  backdrop-filter: blur(.9rem); transform: translateX(-50%);
+}
+.dock a {
+  display: flex; flex: 1; align-items: center; justify-content: center; gap: .5rem;
+  min-width: 0; height: 2.45rem; margin: 0 .12rem;
+  text-decoration: none; border-radius: 999px; color: var(--ink); border: 1px solid transparent;
+}
+.dock a[aria-current] {
+  background: var(--yellow); color: #1a1a2e; border-color: rgba(26,26,46,.55);
+  box-shadow: 0 .12rem .35rem rgba(26,26,46,.1);
+}
+.dock a:not([aria-current]):hover { background: var(--wash) }
+.dock a span { color: var(--red); font: 500 .58rem var(--mono) }
+.dock a[aria-current] span { color: #b23041 }
+.dock a small { font: 500 .7rem var(--mono) }
+@media (max-width: 900px) {
+  .site-brand small { display: none }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .dock { bottom: calc(.65rem + env(safe-area-inset-bottom)) }
+  .dock a { height: 44px }
+  .dock a small { font-size: .76rem }
+}

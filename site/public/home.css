@@ -1,0 +1,163 @@
+:root {
+  --paper: #fefcf6; --cream: #fefcf6; --cream-dark: #faf6eb; --ink: #1a1a2e;
+  --red: #e84a5f; --blue: #2b7fd8; --yellow: #f4d758; --muted: #6d6d7e;
+  --dark: #07110d; --green: #72f29a; --ease: cubic-bezier(.16,1,.3,1);
+}
+:root:not([data-theme="light"]) { color-scheme: light }
+body { line-height: 1.5 }
+.site { position: relative; min-height: 100dvh; overflow: clip; isolation: isolate }
+.site > header {
+  position: absolute; z-index: 5; top: calc(clamp(1.3rem,4vw,2.6rem) + env(safe-area-inset-top));
+  left: clamp(1.4rem,5vw,5rem);
+}
+.web-grid { position: absolute; inset: 0; pointer-events: none; opacity: .55; background: linear-gradient(90deg,transparent 49.8%,rgba(43,127,216,.08) 50%,transparent 50.2%) 0 0/12rem 12rem,linear-gradient(0deg,transparent 49.8%,rgba(43,127,216,.08) 50%,transparent 50.2%) 0 0/12rem 12rem; mask-image: radial-gradient(circle at 50% 50%,#000 0,transparent 72%) }
+.stage {
+  position: relative; min-height: 100dvh; display: grid; align-items: center;
+  grid-template-columns: minmax(0,1.13fr) minmax(16rem,.87fr); gap: 2rem;
+  padding: clamp(7rem,13vw,10rem) clamp(5.4rem,12vw,12rem) 6rem clamp(1.4rem,7vw,7rem);
+}
+.stage-panel__copy { width: min(100%,42rem) }
+.eyebrow { margin-bottom: 1rem }
+h1 {
+  font: 900 clamp(3rem,7.2vw,6.6rem)/1.04 "Noto Serif SC","Songti SC",SimSun,serif;
+  letter-spacing: -.07em;
+}
+h1 em { color: var(--red); font-style: normal; position: relative }
+h1 em::after {
+  content: ""; position: absolute; z-index: -1; left: -.04em; right: -.04em;
+  bottom: .04em; height: .2em; background: var(--yellow); transform: rotate(-2deg);
+}
+.one-line { margin-top: 1.5rem; color: var(--muted); font-size: clamp(1rem,2vw,1.25rem) }
+.portrait-zone { position: relative; display: grid; place-items: center; width: min(100%,25rem); min-height: min(29rem,58vh); justify-self: center }
+.portrait { position: relative; z-index: 2; display: block; height: auto; width: min(21rem,100%); border: 2px solid var(--ink); border-radius: 46% 54% 52% 48%; background: var(--red); box-shadow: .75rem .75rem 0 var(--yellow); transform: rotate(3deg) }
+.orbit { position: absolute; max-width: 115%; border: 1px dashed var(--blue); border-radius: 50% }
+.orbit--blue { width: min(27rem,38vw); height: min(16rem,23vw); transform: rotate(-28deg) }
+.orbit--red { width: min(16rem,23vw); height: min(26rem,37vw); border-color: var(--red); transform: rotate(34deg) }
+.github-node { display: grid; grid-template-columns: 4.6rem minmax(0,1fr) auto; align-items: center; gap: .8rem; width: min(100%,25rem); margin-top: 1.55rem; padding: .65rem .75rem .65rem .2rem; text-decoration: none; border-bottom: 1px solid rgba(26,26,46,.18); transition: color .25s ease,background .25s ease,transform .25s var(--ease) }
+.github-node__circuit { position: relative; height: 1px; background: var(--blue); transform-origin: right center; transition: transform .3s var(--ease) }
+.github-node__circuit::before { content: ""; position: absolute; left: 0; top: 50%; width: .72rem; height: .72rem; background: var(--yellow); border: 1px solid var(--ink); border-radius: 50%; box-shadow: .2rem .18rem 0 rgba(232,74,95,.75); transform: translateY(-50%) }
+.github-node__circuit::after { content: ""; position: absolute; right: -.08rem; top: 50%; width: .34rem; height: .34rem; background: var(--red); border-radius: 50%; transform: translateY(-50%) }
+.github-node__copy { display: grid; gap: .15rem; min-width: 0 }
+.github-node__copy small { color: var(--blue); font: 500 .56rem/1.2 var(--mono); letter-spacing: .11em }
+.github-node__copy strong { overflow: hidden; font: 500 .78rem/1.35 var(--mono); text-overflow: ellipsis; white-space: nowrap }
+.github-node__arrow { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; color: var(--ink); border: 1px solid rgba(26,26,46,.35); border-radius: 50%; transition: color .25s ease,background .25s ease,transform .25s var(--ease) }
+.github-node:hover { color: var(--ink); background: var(--cream-dark); transform: translateX(.2rem) }
+.github-node:hover .github-node__circuit { transform: scaleX(1.08) }
+.github-node:hover .github-node__arrow { color: var(--cream); background: var(--ink); transform: translate(.08rem,-.08rem) }
+.github-node:focus-visible { outline: 2px dashed var(--blue); outline-offset: 4px; border-radius: .35rem }
+.github-node:focus-visible .github-node__arrow { color: var(--cream); background: var(--ink) }
+.site .dock { opacity: .8; transition: opacity .25s }
+.site .dock:is(:hover,:focus-within) { opacity: 1 }
+.site footer {
+  position: absolute; left: clamp(1.4rem,7vw,7rem); bottom: 1.4rem;
+  color: var(--muted); font: 500 .6rem var(--mono); letter-spacing: .04em;
+  border: none; margin: 0; padding: 0;
+}
+
+.hanging-spider { position: absolute; z-index: 8; top: 0; right: clamp(6.6rem,8vw,8.2rem); width: 5.2rem; height: 12.2rem; padding: 0; color: var(--ink); background: transparent; border: 0; cursor: pointer }
+.hanging-spider__thread { position: absolute; top: 0; left: 50%; width: 1px; height: 8.3rem; background: rgba(26,26,46,.42); transform-origin: top }
+.hanging-spider__anchor { position: absolute; z-index: 2; left: 50%; top: 8.14rem; width: .38rem; height: .38rem; border: 1px solid var(--ink); border-radius: 50%; background: var(--yellow); transform: translateX(-50%) }
+.hanging-spider .spider { position: absolute; left: 50%; top: 7.2rem; width: 4.5rem; height: 3.5rem; color: var(--ink); filter: drop-shadow(0 .18rem .1rem rgba(26,26,46,.15)); transform: translateX(-50%); transform-origin: 50% -7.2rem; animation: spider-hang 4s ease-in-out infinite }
+.hanging-spider:hover .spider,.hanging-spider:focus-visible .spider { animation: spider-startle .7s var(--ease) both }
+.hanging-spider:hover .spider__leg,.hanging-spider:focus-visible .spider__leg { animation-duration: .18s }
+.hanging-spider:hover .hanging-spider__thread,.hanging-spider:focus-visible .hanging-spider__thread { animation: thread-tremble .25s ease-in-out 3 }
+.spider__abdomen { position: absolute; z-index: 2; left: 1.76rem; top: 1rem; width: 1.75rem; height: 1.65rem; border-radius: 52% 48% 46% 54%; background: currentColor; animation: spider-breathe 1.8s ease-in-out infinite }
+.spider__abdomen::after { content: ""; position: absolute; left: .42rem; top: .32rem; width: .58rem; height: .7rem; border: 1px solid var(--cream); border-radius: 50%; opacity: .45 }
+.spider__head { position: absolute; z-index: 3; left: 1.05rem; top: 1.28rem; width: 1.05rem; height: 1.02rem; border-radius: 48%; background: currentColor }
+.spider__head b { position: absolute; top: .28rem; width: .19rem; height: .19rem; border-radius: 50%; background: var(--yellow); animation: spider-blink 3.7s steps(1) infinite }
+.spider__head b:first-child { left: .22rem }
+.spider__head b:last-child { right: .22rem; animation-delay: .06s }
+.spider__leg { --angle: 0deg; --delay: 0s; position: absolute; z-index: 1; left: 1.75rem; top: 1.8rem; width: 1.35rem; border-top: 2px solid currentColor; transform: rotate(var(--angle)); transform-origin: 0 center; animation: leg-crawl 1.5s ease-in-out var(--delay) infinite alternate }
+.spider__leg b { position: absolute; left: 1.12rem; top: -2px; width: 1.05rem; border-top: 2px solid currentColor; transform: rotate(28deg); transform-origin: 0 center }
+.spider__leg--1{--angle: 205deg; --delay: -.1s}
+.spider__leg--2{--angle: 180deg; --delay: -.55s}
+.spider__leg--3{--angle: 155deg; --delay: -.3s}
+.spider__leg--4{--angle: 132deg; --delay: -.78s}
+.spider__leg--5{--angle: -25deg; --delay: -.55s}
+.spider__leg--6{--angle: 0deg; --delay: -.1s}
+.spider__leg--7{--angle: 25deg; --delay: -.8s}
+.spider__leg--8{--angle: 48deg; --delay: -.32s}
+.spider__leg--1 b,.spider__leg--2 b,.spider__leg--3 b,.spider__leg--4 b{transform: rotate(-28deg)}
+
+.boot::backdrop { background: transparent }
+.boot[open] { border: 0; width: 100%; height: 100%; max-width: none; max-height: none; position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 2rem; color: var(--green); background: var(--dark); font: 500 clamp(.78rem,1.7vw,1rem)/1.85 var(--mono); transform: translateY(0); transition: transform .85s var(--ease); overflow: hidden }
+.boot::before { content: ""; position: absolute; inset: 0; opacity: .18; background: repeating-linear-gradient(0deg,transparent 0 3px,rgba(114,242,154,.08) 4px 5px); pointer-events: none }
+.boot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: .35rem; background: var(--green); box-shadow: 0 .7rem 1.8rem rgba(26,26,46,.3); opacity: .45 }
+.boot.is-opening { transform: translateY(-102%) }
+.boot__log { position: relative; z-index: 2; width: min(720px,100%) }
+.boot__log p { margin: .3rem 0; opacity: 0; transform: translateY(10px); animation: boot-line .45s forwards }
+.boot__log p:nth-child(2){animation-delay: .55s}
+.boot__log p:nth-child(3){animation-delay: 1.25s}
+.boot__log p:nth-child(4){animation-delay: 1.95s}
+.boot__log p:nth-child(5){animation-delay: 2.65s}
+.boot__log--about { display: none }
+.boot__log--about p { animation: none }
+.boot.is-about .boot__log--initial { display: none }
+.boot.is-about .boot__log--about { display: block }
+.boot.is-about .boot__log--about p:nth-child(1){animation: boot-line .4s .25s forwards}
+.boot.is-about .boot__log--about p:nth-child(2){animation: boot-line .4s .7s forwards}
+.boot.is-about .boot__log--about p:nth-child(3){animation: boot-line .4s 1.15s forwards}
+.boot.is-about .boot__log--about p:nth-child(4){animation: boot-line .4s 1.7s forwards}
+.boot__label { color: #caffd8; opacity: .65!important }
+.boot__cursor { display: inline-block; width: .55em; height: 1.15em; margin-left: .25em; vertical-align: -.24em; background: var(--green); animation: blink .8s steps(1) infinite }
+.boot__skip,.boot__enter { position: absolute; z-index: 5; right: 1.5rem; bottom: 1.5rem; padding: .5rem .75rem; color: #caffd8; background: transparent; border: 1px solid rgba(114,242,154,.45); border-radius: 999px; cursor: pointer; font: 500 .72rem var(--mono); transition: color .2s ease,background .2s ease,opacity .2s ease }
+.boot__enter { position: relative; right: auto; bottom: auto; margin-top: 1.3rem; opacity: 0; animation: boot-line .4s 2s forwards }
+.boot__skip:hover,.boot__enter:hover,.boot__skip:focus-visible,.boot__enter:focus-visible { color: var(--dark); background: var(--green) }
+.boot.is-opening .boot__skip { opacity: 0; pointer-events: none }
+@keyframes boot-line { to { opacity: 1; transform: none } }
+@keyframes blink { 50% { opacity: 0 } }
+@keyframes leg-crawl { from{margin-top: -.12rem} to{margin-top: .15rem; transform: rotate(calc(var(--angle) + 7deg))} }
+@keyframes spider-breathe { 50%{transform: scale(1.07) translateX(.04rem)} }
+@keyframes spider-blink { 0%,92%,100%{transform: scaleY(1)} 94%,97%{transform: scaleY(.1)} }
+@keyframes spider-hang { 0%,100%{transform: translateX(-50%) rotate(-2deg)} 50%{transform: translateX(-50%) rotate(2deg)} }
+@keyframes spider-startle { 0%{transform: translateX(-50%)} 35%{transform: translateX(-50%) translateY(-.65rem) rotate(-5deg)} 100%{transform: translateX(-50%) rotate(2deg)} }
+@keyframes thread-tremble { 50%{transform: rotate(1.2deg)} }
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: minmax(0,1fr); padding: 6.3rem 1.5rem 5.6rem; align-content: center; gap: .7rem }
+  .stage-panel__copy { width: min(100%,38rem) }
+  h1 { font-size: clamp(2.9rem,10vw,5rem) }
+  .portrait-zone { width: min(14rem,42vw); min-height: 13rem; justify-self: end; margin: -1.2rem 1.5rem 0 0 }
+  .portrait { width: 100% }
+  .orbit--blue { width: 16rem; height: 9rem }
+  .orbit--red { width: 9rem; height: 15rem }
+  .hanging-spider { right: .8rem; transform: scale(.78); transform-origin: top right }
+  .site footer { display: none }
+}
+@media (max-width: 600px) {
+  .site > header { left: 1.1rem; top: calc(1.15rem + env(safe-area-inset-top)) }
+  .stage {
+    align-content: center;
+    padding: calc(5.5rem + env(safe-area-inset-top)) 1.1rem calc(max(5.8rem, 15dvh) + env(safe-area-inset-bottom));
+  }
+  h1 { font-size: clamp(2.55rem,13vw,4rem) }
+  .one-line { margin-top: 1rem; font-size: .95rem }
+  .github-node { width: 100%; max-width: 22rem; grid-template-columns: 3.2rem minmax(0,1fr) auto; gap: .65rem; margin-top: 1.15rem; padding: .55rem .55rem .55rem .15rem }
+  .github-node__copy strong { font-size: .7rem }
+  .github-node__arrow { width: 1.55rem; height: 1.55rem }
+  .portrait-zone { width: min(12rem,48vw,24dvh); min-height: auto; margin: clamp(.7rem, 11dvh - 64px, 2.5rem) auto 0; justify-self: center }
+  .orbit--blue { width: 115%; height: 64% }
+  .orbit--red { width: 70%; height: 108% }
+  .hanging-spider { right: .35rem; transform: scale(.62) }
+  .boot[open] { padding: 1rem }
+  .boot__skip { bottom: calc(1rem + env(safe-area-inset-bottom)); min-height: 44px }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .stage {
+    grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 1rem;
+    padding: calc(4rem + env(safe-area-inset-top)) max(3rem,env(safe-area-inset-right)) calc(5rem + env(safe-area-inset-bottom)) max(1.4rem,env(safe-area-inset-left));
+  }
+  .site > header { top: 1rem; left: max(1.4rem,env(safe-area-inset-left)) }
+  h1 { font-size: clamp(1.85rem,9dvh,3rem) }
+  .eyebrow { margin-bottom: .6rem }
+  .one-line { margin-top: .8rem; font-size: .9rem }
+  .github-node { margin-top: .6rem; grid-template-columns: 2rem minmax(0,1fr) auto }
+  .portrait-zone { width: min(22vw,45dvh); min-height: auto; margin: 0; justify-self: center }
+  .orbit--blue { width: 115%; height: 64% }
+  .orbit--red { width: 70%; height: 108% }
+  .hanging-spider { right: 0; transform: scale(.53); transform-origin: top right }
+  .site footer { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boot.is-about p, .boot__enter { opacity: 1; transform: none }
+}

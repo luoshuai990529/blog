@@ -1,5 +1,4 @@
-# Simple workflow for deploying static content to GitHub Pages
-name: Deploy static content to Pages
+name: Build and deploy blog to Pages
 
 on:
   # 当你向 main 分支 push 代码时自动触发构建
@@ -29,6 +28,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - name: Build and verify the static site
+        run: npm test
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -36,8 +46,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # 【核心修改点】：不再打包整个仓库，而是精准指定发布你的个人站点文件夹
-          path: './docs'
+          path: './dist'
 
       - name: Deploy to GitHub Pages
         id: deployment
