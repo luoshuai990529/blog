@@ -16,6 +16,7 @@ async function build() {
     pending = true;
     return;
   }
+
   building = true;
   do {
     pending = false;
