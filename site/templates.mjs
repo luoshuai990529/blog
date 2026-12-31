@@ -45,9 +45,11 @@ function page({ title, description, url, content, style }) {
   ${style === 'reader' ? '' : '<link rel="stylesheet" href="/assets/navigation.css">'}
   <link rel="stylesheet" href="/assets/${style}.css">
   <script type="module" src="/assets/${style === 'home' ? 'home' : 'site'}.js"></script>
+  ${style === 'reader' ? '' : '<script type="module" src="/assets/dock.js"></script>'}
 </head>
 <body>
   ${content}
+  ${style === 'reader' ? '' : dock(style === 'notes')}
   <div role="status" class="toast" aria-live="polite"></div>
 </body>
 </html>`
@@ -136,7 +138,6 @@ export function homePage() {
       </span>
     </button>
 
-    ${dock(false)}
     <footer>© 2026 LIBERSUM99 · CC BY-NC-SA 4.0</footer>
   </main>`,
   })
@@ -177,7 +178,6 @@ export function notesPage(notes) {
         <div id="empty" hidden><p>没有找到匹配的笔记。</p><button type="button">清除筛选</button></div>
     </main>
     ${footer}
-    <div class="notes-navigation">${dock(true)}</div>
   </div>`,
   })
 }

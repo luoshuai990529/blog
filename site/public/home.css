@@ -46,8 +46,6 @@ h1 em::after {
 .github-node:hover .github-node__arrow { color: var(--cream); background: var(--ink); transform: translate(.08rem,-.08rem) }
 .github-node:focus-visible { outline: 2px dashed var(--blue); outline-offset: 4px; border-radius: .35rem }
 .github-node:focus-visible .github-node__arrow { color: var(--cream); background: var(--ink) }
-.site .dock { opacity: .8; transition: opacity .25s }
-.site .dock:is(:hover,:focus-within) { opacity: 1 }
 .site footer {
   position: absolute; left: clamp(1.4rem,7vw,7rem); bottom: 1.4rem;
   color: var(--muted); font: 500 .6rem var(--mono); letter-spacing: .04em;

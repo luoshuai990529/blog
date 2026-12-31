@@ -31,7 +31,7 @@ enter.addEventListener('click', reveal)
 spider.addEventListener('click', () => openTerminal(true))
 
 // Play the original boot sequence once per tab. A return from Notes goes straight to the profile.
-let firstVisit = !document.referrer.startsWith(location.origin + '/')
+let firstVisit = !document.querySelector('.site').hidden && !document.referrer.startsWith(location.origin + '/')
 try {
   firstVisit &&= !sessionStorage.getItem('intro-seen')
   sessionStorage.setItem('intro-seen', '1')

@@ -9,8 +9,9 @@
 .site-brand small { margin-left: .35rem; color: var(--blue); font: 500 .62rem var(--mono) }
 .eyebrow { color: var(--blue); font: 500 .7rem/1 var(--mono); letter-spacing: .16em }
 .dock {
-  position: fixed; z-index: 9; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom));
-  display: flex; width: min(17rem, 100% - 1.5rem); padding: .3rem;
+  position: fixed; z-index: 9; left: 50vw; bottom: calc(1.2rem + env(safe-area-inset-bottom));
+  --pad: .3rem; --gap: .24rem;
+  display: flex; width: min(17rem, 100vw - 2rem); padding: var(--pad);
   background: color-mix(in srgb, var(--paper) 90%, transparent);
   border: 1px solid color-mix(in srgb, var(--ink) 21%, transparent); border-radius: 999px;
   box-shadow: 0 .65rem 1.8rem rgba(26,26,46,.09);
@@ -18,17 +19,35 @@
 }
 .dock a {
   display: flex; flex: 1; align-items: center; justify-content: center; gap: .5rem;
-  min-width: 0; height: 2.45rem; margin: 0 .12rem;
+  min-width: 0; height: 2.45rem; margin: 0 calc(var(--gap) / 2);
+  position: relative; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   text-decoration: none; border-radius: 999px; color: var(--ink); border: 1px solid transparent;
 }
-.dock a[aria-current] {
-  background: var(--yellow); color: #1a1a2e; border-color: rgba(26,26,46,.55);
+.dock:has(a:last-child[aria-current]) { --x: 1 }
+.dock::before {
+  content: ""; position: absolute; pointer-events: none; box-sizing: border-box;
+  inset-block: var(--pad); left: calc(var(--pad) + var(--gap) / 2);
+  width: calc(50% - var(--pad) - var(--gap));
+  background: #f6db68; border: 1px solid rgba(26,26,46,.48); border-radius: inherit;
   box-shadow: 0 .12rem .35rem rgba(26,26,46,.1);
+  transform: translateX(calc(var(--x, 0) * (100% + var(--gap)))) scaleX(var(--stretch, 1));
 }
-.dock a:not([aria-current]):hover { background: var(--wash) }
+.dock a:active { opacity: .68 }
+@media (hover: hover) {
+  .dock a:not([aria-current]):hover { color: var(--blue) }
+}
+.dock:not([data-highlight]) a[aria-current],
+.dock[data-highlight="left"] a:first-child,
+.dock[data-highlight="right"] a:last-child { color: #1a1a2e }
 .dock a span { color: var(--red); font: 500 .58rem var(--mono) }
-.dock a[aria-current] span { color: #b23041 }
+.dock:not([data-highlight]) a[aria-current] span,
+.dock[data-highlight="left"] a:first-child span,
+.dock[data-highlight="right"] a:last-child span { color: #b23041 }
 .dock a small { font: 500 .7rem var(--mono) }
+#reader ~ .dock { display: none }
+.dock a[aria-busy=true] span { animation: waiting .65s ease-in-out infinite alternate }
+@keyframes waiting { to { opacity: .35 } }
+body:not(:has(#reader)) .dock ~ .toast:not(:empty) { bottom: calc(92px + env(safe-area-inset-bottom)) }
 @media (max-width: 900px) {
   .site-brand small { display: none }
 }

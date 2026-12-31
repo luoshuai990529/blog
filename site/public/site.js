@@ -26,9 +26,7 @@ function setupFilters() {
     link,
     text: [link.querySelector('.note-title').textContent, link.dataset.category, link.dataset.tags].join(' ').toLowerCase(),
   }))
-  const params = new URLSearchParams(location.search)
-  let topic = buttons.find(button => button.textContent === params.get('topic')) || buttons[0]
-  search.value = (params.get('q') || '').slice(0, search.maxLength)
+  let topic
 
   function filter() {
     const words = search.value.toLowerCase().trim().split(/\s+/)
@@ -57,8 +55,19 @@ function setupFilters() {
     if (left < filters.scrollLeft) filters.scrollLeft = left - 12
     else if (right > filters.scrollLeft + filters.clientWidth) filters.scrollLeft = right - filters.clientWidth + 12
   }
-  filter()
-  revealTopic()
+  function restoreFilters() {
+    const params = new URLSearchParams(location.search)
+    const selected = buttons.find(button => button.textContent === params.get('topic')) || buttons[0]
+    const query = (params.get('q') || '').slice(0, search.maxLength)
+    if (topic !== selected || search.value !== query) {
+      topic = selected
+      search.value = query
+      filter()
+    }
+    revealTopic()
+  }
+  restoreFilters()
+  library.addEventListener('show-list', restoreFilters)
   search.addEventListener('input', update)
   filters.addEventListener('click', event => {
     const button = event.target.closest('button')
@@ -101,14 +110,16 @@ function readerStyles() {
 }
 
 function setupNavigation() {
-  const initialTitle = document.title
+  const initialTitle = library.dataset.title || document.title
   let current = null
   let pending
   let lastFocus
   const positions = new Map()
   history.scrollRestoration = 'manual'
   if (history.state?.listY != null) scrollTo(0, history.state.listY)
-  const remember = () => positions.set(current?.depth || 0, scrollY)
+  const remember = () => {
+    if (current || !library.hidden) positions.set(current?.depth || 0, scrollY)
+  }
   addEventListener('scroll', remember, { passive: true })
 
   function cancel() {
@@ -131,6 +142,10 @@ function setupNavigation() {
     if (history.state?.depth) history.go(-history.state.depth)
     else showList()
   }
+  library.addEventListener('leave-list', () => {
+    if (current) showList()
+    else cancel()
+  })
 
   async function open(url, depth, fromHistory = false) {
     cancel()
@@ -219,7 +234,7 @@ function setupNavigation() {
   })
   addEventListener('popstate', event => {
     if (event.state?.depth) open(new URL(location.href), event.state.depth, true)
-    else showList()
+    else if (location.pathname === '/notes/' && (current || pending)) showList()
   })
 }
 

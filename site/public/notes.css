@@ -1,18 +1,13 @@
 #library { display: flex; flex-direction: column; min-height: 100dvh }
 #library footer { width: 100% }
-.notes-navigation {
-  position: sticky; z-index: 9; bottom: 0; margin-top: auto;
-  padding: 12px 0 calc(16px + env(safe-area-inset-bottom));
-  background: var(--paper);
+#library {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
 }
-.notes-navigation::before {
-  content: ""; position: absolute; inset: -16px 0 100%; pointer-events: none;
-  background: linear-gradient(transparent, var(--paper));
+#library::after {
+  content: ""; position: fixed; inset: auto 0 0; pointer-events: none;
+  height: calc(6rem + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, var(--paper) 84%);
 }
-.notes-navigation .dock {
-  position: static; margin: 0 auto; transform: none; width: min(17rem, 100%);
-}
-#library:not([hidden]) + .toast:not(:empty) { bottom: calc(92px + env(safe-area-inset-bottom)) }
 .notes-bar, .section-heading, .filters {
   display: flex; align-items: center;
 }
@@ -91,7 +86,6 @@ input:not(:placeholder-shown) + kbd { visibility: hidden }
 }
 @media (max-width: 600px) {
   .section-heading { margin: 14px 0 10px; gap: 10px }
-  .notes-navigation { padding: 9px 0 calc(10px + env(safe-area-inset-bottom)) }
   .filters { mask-image: linear-gradient(to right, black calc(100% - 18px), transparent) }
   .section-heading h1 { font-size: 38px; gap: 8px; margin: 8px 0 0 }
   #count { font-size: 12px }
@@ -106,8 +100,6 @@ input:not(:placeholder-shown) + kbd { visibility: hidden }
   #library footer { font-size: 10px; padding: 20px 0; margin: 0; border-top: 0 }
 }
 @media (max-height: 500px) {
-  .notes-navigation { position: static }
-  .notes-navigation::before { display: none }
   .notes-bar { min-height: 48px }
   .section-heading { margin-block: 8px }
   .section-heading h1 { margin-block: 4px; font-size: 32px }
@@ -115,10 +107,6 @@ input:not(:placeholder-shown) + kbd { visibility: hidden }
 }
 @media (min-width: 600px) and (max-height: 500px) {
   .notes-bar { min-height: calc(68px + env(safe-area-inset-top)) }
-  .notes-navigation {
-    position: absolute; inset: calc(6px + env(safe-area-inset-top)) auto auto 50%;
-    transform: translateX(-50%); width: min(17rem, 39vw); padding: 0;
-  }
 }
 @media (max-width: 370px) {
   .section-heading { flex-direction: column; align-items: stretch; gap: 14px }
