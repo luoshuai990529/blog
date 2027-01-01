@@ -13,10 +13,13 @@ document.addEventListener('click', event => {
   if (!event.target.closest('[data-theme-switch]')) return
   const dark = getComputedStyle(root).colorScheme === 'dark'
   root.dataset.theme = dark ? 'light' : 'dark'
-  try { localStorage.setItem('theme', root.dataset.theme) } catch {}
+  try {
+    localStorage.setItem('theme', root.dataset.theme)
+  } catch {}
 })
 
-const plainClick = event => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
+const plainClick = event =>
+  event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
 function setupFilters() {
   const search = library.querySelector('input')
@@ -24,7 +27,9 @@ function setupFilters() {
   const buttons = [...filters.querySelectorAll('button')]
   const rows = [...library.querySelectorAll('.note-link')].map(link => ({
     link,
-    text: [link.querySelector('.note-title').textContent, link.dataset.category, link.dataset.tags].join(' ').toLowerCase(),
+    text: [link.querySelector('.note-title').textContent, link.dataset.category, link.dataset.tags]
+      .join(' ')
+      .toLowerCase(),
   }))
   let topic
 
@@ -33,8 +38,9 @@ function setupFilters() {
     let visible = 0
     buttons.forEach(button => button.setAttribute('aria-pressed', button === topic))
     for (const { link, text } of rows) {
-      link.hidden = (topic !== buttons[0] && link.dataset.category !== topic.textContent)
-        || !words.every(word => text.includes(word))
+      link.hidden =
+        (topic !== buttons[0] && link.dataset.category !== topic.textContent) ||
+        !words.every(word => text.includes(word))
       if (!link.hidden) link.querySelector('.ordinal').textContent = String(++visible).padStart(2, '0')
     }
     library.querySelector('#count').textContent = visible
@@ -43,7 +49,10 @@ function setupFilters() {
   function update() {
     filter()
     const url = new URL(location.href)
-    for (const [key, value] of [['topic', topic !== buttons[0] && topic.textContent], ['q', search.value.trim()]]) {
+    for (const [key, value] of [
+      ['topic', topic !== buttons[0] && topic.textContent],
+      ['q', search.value.trim()],
+    ]) {
       if (value) url.searchParams.set(key, value)
       else url.searchParams.delete(key)
     }
@@ -53,7 +62,8 @@ function setupFilters() {
     const left = topic.offsetLeft - filters.offsetLeft
     const right = left + topic.offsetWidth
     if (left < filters.scrollLeft) filters.scrollLeft = left - 12
-    else if (right > filters.scrollLeft + filters.clientWidth) filters.scrollLeft = right - filters.clientWidth + 12
+    else if (right > filters.scrollLeft + filters.clientWidth)
+      filters.scrollLeft = right - filters.clientWidth + 12
   }
   function restoreFilters() {
     const params = new URLSearchParams(location.search)
@@ -95,7 +105,7 @@ function setupFilters() {
 // Each link is also a complete HTML document. Only enhance ordinary in-tab clicks.
 let css
 function readerStyles() {
-  return css ??= new Promise((resolve, reject) => {
+  return (css ??= new Promise((resolve, reject) => {
     const style = document.createElement('link')
     style.rel = 'stylesheet'
     style.href = '/assets/reader.css'
@@ -106,7 +116,7 @@ function readerStyles() {
       reject(new Error('阅读样式加载失败'))
     }
     document.head.append(style)
-  })
+  }))
 }
 
 function setupNavigation() {
@@ -159,7 +169,7 @@ function setupNavigation() {
       notify('正在加载笔记…', 0)
       const stop = document.createElement('button')
       stop.textContent = '取消'
-      stop.onclick = () => fromHistory ? close() : cancel()
+      stop.onclick = () => (fromHistory ? close() : cancel())
       toast.append(stop)
     }, 280)
     function release() {
@@ -193,10 +203,11 @@ function setupNavigation() {
       const y = fromHistory ? positions.get(depth) : undefined
       current = { depth, dispose: mount(reader, notify) }
       reader.querySelector('h1').focus({ preventScroll: true })
-      if (url.hash && y == null) document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView()
+      if (url.hash && y == null)
+        document.getElementById(decodeURIComponent(url.hash.slice(1)))?.scrollIntoView()
       else scrollTo(0, y ?? 0)
       notify('')
-    } catch (error) {
+    } catch {
       if (request.signal.aborted) return
       if (fromHistory || location.pathname === url.pathname) return location.reload()
       notify('笔记加载失败，请检查网络。', 0)
@@ -214,7 +225,14 @@ function setupNavigation() {
 
   document.addEventListener('click', event => {
     const link = event.target.closest('a')
-    if (!link || event.defaultPrevented || !plainClick(event) || link.target || link.origin !== location.origin) return
+    if (
+      !link ||
+      event.defaultPrevented ||
+      !plainClick(event) ||
+      link.target ||
+      link.origin !== location.origin
+    )
+      return
     if (link.classList.contains('return')) {
       event.preventDefault()
       close()

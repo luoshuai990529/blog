@@ -38,26 +38,35 @@ const { escapeHtml } = md.utils
 const rules = md.renderer.rules
 rules.table_open = () => '<div class="table-scroll" tabindex="0" role="region" aria-label="表格"><table>\n'
 rules.table_close = () => '</table></div>\n'
-rules.callout_title = (tokens, i) => '<strong class="callout-title">' + escapeHtml(tokens[i].content) + '</strong>'
+rules.callout_title = (tokens, i) =>
+  '<strong class="callout-title">' + escapeHtml(tokens[i].content) + '</strong>'
 
 // Emit native MathML without a stylesheet, webfont or client-side math engine.
 const math = (tex, displayMode) => katex.renderToString(tex, { output: 'mathml', displayMode })
 rules.math_inline = (tokens, i) => math(tokens[i].content, false)
-rules.math_inline_double = (tokens, i) => '<span class="math-block">' + math(tokens[i].content, true) + '</span>'
+rules.math_inline_double = (tokens, i) =>
+  '<span class="math-block">' + math(tokens[i].content, true) + '</span>'
 rules.math_block = (tokens, i) => '<div class="math-block">' + math(tokens[i].content, true) + '</div>\n'
 
 const image = rules.image
 const fence = rules.fence
 const mediaLink = ({ src, alt, width, height }) =>
-  '<a class="media-link" href="' + src + '" target="_blank" rel="noopener noreferrer">' +
-  '<img src="' + src + '" alt="' + escapeHtml(alt) + '" width="' + width + '" height="' + height +
+  '<a class="media-link" href="' +
+  src +
+  '" target="_blank" rel="noopener noreferrer">' +
+  '<img src="' +
+  src +
+  '" alt="' +
+  escapeHtml(alt) +
+  '" width="' +
+  width +
+  '" height="' +
+  height +
   '" loading="lazy" decoding="async"></a>'
-rules.image = (tokens, i, ...args) => tokens[i].meta?.src
-  ? mediaLink(tokens[i].meta)
-  : image(tokens, i, ...args)
-rules.fence = (tokens, i, ...args) => tokens[i].meta?.src
-  ? '<figure>' + mediaLink(tokens[i].meta) + '</figure>\n'
-  : fence(tokens, i, ...args)
+rules.image = (tokens, i, ...args) =>
+  tokens[i].meta?.src ? mediaLink(tokens[i].meta) : image(tokens, i, ...args)
+rules.fence = (tokens, i, ...args) =>
+  tokens[i].meta?.src ? '<figure>' + mediaLink(tokens[i].meta) + '</figure>\n' : fence(tokens, i, ...args)
 
 async function saveMedia(outDir, data, ext, alt) {
   const src = '/media/' + hash('sha256', data, 'hex').slice(0, 16) + '.' + ext
@@ -82,7 +91,10 @@ export async function prepareMedia(tokens, post, outDir) {
     if (token.type === 'heading_open') section = tokens[i + 1].content
     if (token.type === 'fence' && token.info.trim() === 'mermaid') {
       const svg = renderMermaidSVG(token.content, {
-        bg: '#fafaf8', fg: '#20243b', accent: '#3155bd', font: 'system-ui',
+        bg: '#fafaf8',
+        fg: '#20243b',
+        accent: '#3155bd',
+        font: 'system-ui',
       }).replace(/^\s*@import url\(.*\);/gm, '')
       token.meta = await saveMedia(outDir, Buffer.from(svg), 'svg', section)
     }

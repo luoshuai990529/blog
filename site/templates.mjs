@@ -1,9 +1,21 @@
 export const siteUrl = 'https://libersum99.cc'
 const github = 'https://github.com/luoshuai990529'
-const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
-  .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const escape = value =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
 
-const categories = ['Agent 工程', 'RAG', 'AI Coding', 'LLM', 'Prompt 工程', '大模型训练', 'AI 搜索与内容可见性']
+const categories = [
+  'Agent 工程',
+  'RAG',
+  'AI Coding',
+  'LLM',
+  'Prompt 工程',
+  '大模型训练',
+  'AI 搜索与内容可见性',
+]
 
 const paths = {
   search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
@@ -88,7 +100,8 @@ export function homePage() {
   return page({
     title: 'LiberSum99 · 向上攀登',
     description: 'LiberSum99：和 AI 一起向上攀登。',
-    url: '/', style: 'home',
+    url: '/',
+    style: 'home',
     content: `<dialog class="boot" aria-label="终端">
     <div class="boot__log boot__log--initial" aria-live="polite">
       <p class="boot__label">LIBERSUM99 / SYSTEM BOOT</p>
@@ -144,12 +157,14 @@ export function homePage() {
 }
 
 export function notesPage(notes) {
-  const topics = [...new Set([...categories, ...notes.map(n => n.category)])]
-    .filter(category => notes.some(n => n.category === category))
+  const topics = [...new Set([...categories, ...notes.map(n => n.category)])].filter(category =>
+    notes.some(n => n.category === category),
+  )
   return page({
     title: 'Notes · LiberSum99',
     description: '记录 Agent 工程、RAG 和大模型的学习与实践。',
-    url: '/notes/', style: 'notes',
+    url: '/notes/',
+    style: 'notes',
     content: `<div id="library" class="wrap">
     <header class="notes-bar">
       <a href="/" aria-label="LiberSum99 个人主页">${brand}</a>
@@ -171,8 +186,12 @@ export function notesPage(notes) {
           ${['全部', ...topics].map((topic, i) => `<button type="button" aria-pressed="${i === 0}">${escape(topic)}</button>`).join('\n')}
         </div>
         <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
-          ${['arrow', 'external', 'clock', 'slides'].map(name => `<symbol id="icon-${name}" viewBox="0 0 24 24"
-            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</symbol>`).join('')}
+          ${['arrow', 'external', 'clock', 'slides']
+            .map(
+              name => `<symbol id="icon-${name}" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[name]}</symbol>`,
+            )
+            .join('')}
         </defs></svg>
         <div class="note-list">${notes.map(noteLink).join('\n')}</div>
         <div id="empty" hidden><p>没有找到匹配的笔记。</p><button type="button">清除筛选</button></div>
@@ -186,7 +205,10 @@ export function articlePage(post, related) {
   const { title, category, url, minutes, description, toc, source, html } = post
   const sourceUrl = github + '/blog/blob/main/' + source.split('/').map(encodeURIComponent).join('/')
   return page({
-    title: title + ' · LiberSum99', description, url, style: 'reader',
+    title: title + ' · LiberSum99',
+    description,
+    url,
+    style: 'reader',
     content: `<div id="reader">
     <header class="reader-bar">
       <div class="wrap">
@@ -200,12 +222,16 @@ export function articlePage(post, related) {
       <div class="progress" aria-hidden="true"></div>
     </header>
     <main class="reading-layout wrap">
-      ${toc.length ? `<details open class="outline">
+      ${
+        toc.length
+          ? `<details open class="outline">
         <summary>${icon('list')}本文目录</summary>
         <nav class="toc" aria-label="本文目录">
           ${toc.map(({ id, text }) => `<a href="#${encodeURIComponent(id)}">${escape(text)}</a>`).join('\n')}
         </nav>
-      </details>` : ''}
+      </details>`
+          : ''
+      }
       <article>
         <header class="article-head">
           <div data-category="${escape(category)}">
@@ -221,10 +247,17 @@ export function articlePage(post, related) {
           <a href="${sourceUrl}" target="_blank" rel="noopener noreferrer">在 GitHub 查看原文 ${icon('external')}</a>
           <a href="#reader">回到顶部 ↑</a>
         </div>
-        ${related.length ? `<nav class="related" aria-label="同主题笔记">
+        ${
+          related.length
+            ? `<nav class="related" aria-label="同主题笔记">
           <h2>继续阅读</h2>
-          ${related.slice(0, 3).map(note => `<a href="${note.url}">${escape(note.title)} ${icon('arrow')}</a>`).join('\n')}
-        </nav>` : ''}
+          ${related
+            .slice(0, 3)
+            .map(note => `<a href="${note.url}">${escape(note.title)} ${icon('arrow')}</a>`)
+            .join('\n')}
+        </nav>`
+            : ''
+        }
         ${footer}
       </article>
     </main>

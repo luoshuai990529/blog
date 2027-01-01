@@ -13,8 +13,11 @@ await mkdir(join(output, 'assets'), { recursive: true })
 const posts = await loadPosts(output)
 const slide = {
   title: '如何设计 KV Cache 友好的上下文工程',
-  category: 'Agent 工程', tags: ['Prompt Cache', '上下文', '分享稿', 'Slidev'],
-  url: '/kv-cache-share/', slug: 'kv-cache-share', slides: true,
+  category: 'Agent 工程',
+  tags: ['Prompt Cache', '上下文', '分享稿', 'Slidev'],
+  url: '/kv-cache-share/',
+  slug: 'kv-cache-share',
+  slides: true,
   source: 'docs/kv-cache-share/index.html',
 }
 const history = readHistory()
@@ -49,10 +52,13 @@ for (const post of posts) {
   await writeFile(join(dir, 'index.html'), articlePage(post, related))
 }
 const urls = ['/', '/notes/', ...notes.map(note => note.url)]
-await writeFile(join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+await writeFile(
+  join(output, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(url => `  <url><loc>${siteUrl}${url}</loc></url>`).join('\n')}
-</urlset>`)
+</urlset>`,
+)
 await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`)
 await rm(resolve('dist'), { recursive: true, force: true })
 await rename(output, resolve('dist'))

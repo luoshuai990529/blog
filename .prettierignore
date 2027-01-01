@@ -1,0 +1,6 @@
+# Limit formatting to the main site's sources and tool configuration.
+/*
+!/site/
+!/eslint.config.js
+!/package.json
+!/.prettierrc.json

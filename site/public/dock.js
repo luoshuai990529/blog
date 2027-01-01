@@ -5,14 +5,18 @@
   let current = links.findIndex(a => a.hasAttribute('aria-current'))
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 
-  let x = current, velocity = 0, target = current, frame, lastTime
+  let x = current,
+    velocity = 0,
+    target = current,
+    frame,
+    lastTime
 
   function paint() {
     dock.style.setProperty('--x', x)
     // Both edges stay inside the track, even when reversing at speed.
-    const stretch = Math.min(.14, .62 * x, .62 * (1 - x), Math.abs(velocity) * .019)
+    const stretch = Math.min(0.14, 0.62 * x, 0.62 * (1 - x), Math.abs(velocity) * 0.019)
     dock.style.setProperty('--stretch', 1 + stretch)
-    const side = x < .5 ? 'left' : 'right'
+    const side = x < 0.5 ? 'left' : 'right'
     if (dock.dataset.highlight !== side) dock.dataset.highlight = side
   }
 
@@ -26,7 +30,7 @@
     x = target + (offset + slope * dt) * decay
     velocity = (velocity - speed * slope * dt) * decay
     lastTime = now
-    if (Math.abs(x - target) < .001 && Math.abs(velocity) < .025) {
+    if (Math.abs(x - target) < 0.001 && Math.abs(velocity) < 0.025) {
       x = target
       velocity = 0
     } else {
@@ -104,10 +108,11 @@
   }
   function warm(index) {
     const page = pages[index]
-    if (!page.ready) return page.loading ??= prepare(index)
+    if (!page.ready) return (page.loading ??= prepare(index))
   }
 
-  let request = 0, notice
+  let request = 0,
+    notice
   function clearNotice() {
     clearTimeout(notice)
     for (const link of links) link.removeAttribute('aria-busy')
@@ -132,7 +137,9 @@
     links[current].removeAttribute('aria-current')
     current = to
     if (to === 1) {
-      try { document.documentElement.dataset.theme = localStorage.getItem('theme') || '' } catch {}
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('theme') || ''
+      } catch {}
     }
     next.style.media = 'all'
     next.panel.hidden = false
@@ -140,10 +147,12 @@
     document.title = next.title
     canonical.href = next.canonical
     if (to === 1) next.panel.dispatchEvent(new Event('show-list'))
-    scrollTo(0, fromHistory ? history.state?.tabY ?? history.state?.listY ?? 0 : next.y ?? 0)
-    if (!reduced.matches) next.panel.animate([{opacity: .45}, {opacity: 1}], {
-      duration: 165, easing: 'ease-out',
-    })
+    scrollTo(0, fromHistory ? (history.state?.tabY ?? history.state?.listY ?? 0) : (next.y ?? 0))
+    if (!reduced.matches)
+      next.panel.animate([{ opacity: 0.45 }, { opacity: 1 }], {
+        duration: 165,
+        easing: 'ease-out',
+      })
   }
 
   async function switchTab(to) {
@@ -179,8 +188,17 @@
 
   dock.addEventListener('click', event => {
     const link = event.target.closest('a')
-    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey ||
-        event.altKey || event.shiftKey || link.target) return
+    if (
+      !link ||
+      event.defaultPrevented ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      event.shiftKey ||
+      link.target
+    )
+      return
     event.preventDefault()
     switchTab(links.indexOf(link))
   })
@@ -195,23 +213,27 @@
   })
   reduced.addEventListener('change', () => move(target))
   // Ignore a slow tab response if the visitor has since opened an article.
-  document.addEventListener('click', event => {
-    if (target !== current && event.target.closest('.note-link')) {
-      ++request
-      clearNotice()
-      move(current)
-    }
-  }, true)
+  document.addEventListener(
+    'click',
+    event => {
+      if (target !== current && event.target.closest('.note-link')) {
+        ++request
+        clearNotice()
+        move(current)
+      }
+    },
+    true,
+  )
   const sibling = 1 - current
   const preload = () => warm(sibling)?.catch(() => {})
-  links[sibling].addEventListener('pointerenter', preload, {once: true})
-  links[sibling].addEventListener('focus', preload, {once: true})
+  links[sibling].addEventListener('pointerenter', preload, { once: true })
+  links[sibling].addEventListener('focus', preload, { once: true })
   if (!navigator.connection?.saveData) {
     const idle = () => {
-      if ('requestIdleCallback' in window) requestIdleCallback(preload, {timeout: 1000})
+      if ('requestIdleCallback' in window) requestIdleCallback(preload, { timeout: 1000 })
       else setTimeout(preload, 0)
     }
     if (document.readyState === 'complete') idle()
-    else addEventListener('load', idle, {once: true})
+    else addEventListener('load', idle, { once: true })
   }
 }

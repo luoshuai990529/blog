@@ -12,8 +12,12 @@ const text = node => node.value ?? (node.childNodes ?? []).map(text).join('')
 function find(root, tag, className) {
   const result = []
   function visit(node) {
-    if (node.tagName && (!tag || node.tagName === tag) &&
-        (!className || attr(node, 'class')?.split(/\s+/).includes(className))) result.push(node)
+    if (
+      node.tagName &&
+      (!tag || node.tagName === tag) &&
+      (!className || attr(node, 'class')?.split(/\s+/).includes(className))
+    )
+      result.push(node)
     node.childNodes?.forEach(visit)
   }
   visit(root)
@@ -28,11 +32,15 @@ function published(file) {
 
 const origin = 'https://blog.test'
 const routes = globSync('dist/notes/*/index.html').map(file => `/notes/${basename(dirname(file))}/`)
-const pages = new Map(['/', '/notes/', ...routes].map(route => {
-  const doc = parse(readFileSync(join('dist', route, 'index.html'), 'utf8'))
-  const ids = find(doc).map(node => attr(node, 'id')).filter(id => id !== undefined)
-  return [route, { doc, ids: new Set(ids), count: ids.length }]
-}))
+const pages = new Map(
+  ['/', '/notes/', ...routes].map(route => {
+    const doc = parse(readFileSync(join('dist', route, 'index.html'), 'utf8'))
+    const ids = find(doc)
+      .map(node => attr(node, 'id'))
+      .filter(id => id !== undefined)
+    return [route, { doc, ids: new Set(ids), count: ids.length }]
+  }),
+)
 
 test('个人首页保留原版介绍和导航，笔记目录有独立入口', () => {
   const { doc } = pages.get('/')
@@ -42,7 +50,10 @@ test('个人首页保留原版介绍和导航，笔记目录有独立入口', ()
     assert.ok(find(doc, null, name).length, `首页缺少 .${name}`)
   }
   const [dock] = find(doc, null, 'dock')
-  assert.ok(find(dock, 'a').some(a => attr(a, 'href') === '/notes/'), '导航缺少笔记链接')
+  assert.ok(
+    find(dock, 'a').some(a => attr(a, 'href') === '/notes/'),
+    '导航缺少笔记链接',
+  )
   for (const name of ['note-link', 'note-list', 'article-list', 'prose']) {
     assert.equal(find(doc, null, name).length, 0, `首页不应包含 .${name}`)
   }
@@ -53,7 +64,10 @@ test('笔记目录只展示已发布文章的站内入口和分享稿，不预�
   const { doc } = pages.get('/notes/')
   const links = find(doc, 'a', 'note-link')
   assert.equal(routes.length, globSync('AI/**/*.md').filter(published).length)
-  assert.deepEqual(links.map(a => decodeURIComponent(attr(a, 'href'))).sort(), [...routes, '/kv-cache-share/'].sort())
+  assert.deepEqual(
+    links.map(a => decodeURIComponent(attr(a, 'href'))).sort(),
+    [...routes, '/kv-cache-share/'].sort(),
+  )
   for (const link of links) {
     const href = decodeURIComponent(attr(link, 'href'))
     if (href === '/kv-cache-share/') continue
@@ -93,12 +107,18 @@ test('笔记从新到旧排列，列表和正文显示相同的发布、更新�
 })
 
 test('改名和修订保留首次发布日期，同日发布按时间排序', () => {
-  const records = parseHistory([
-    '@2026-07-23T08:00:00+08:00', 'A\tAI/原稿.md',
-    '@2026-07-23T09:00:00+08:00', 'A\tAI/新文.md',
-    '@2026-07-24T08:00:00+08:00', 'R099\tAI/原稿.md\tAI/修订.md',
-    '@2026-07-25T08:00:00+08:00', 'R100\tAI/修订.md\tAI/改名.md',
-  ].join('\n'))
+  const records = parseHistory(
+    [
+      '@2026-07-23T08:00:00+08:00',
+      'A\tAI/原稿.md',
+      '@2026-07-23T09:00:00+08:00',
+      'A\tAI/新文.md',
+      '@2026-07-24T08:00:00+08:00',
+      'R099\tAI/原稿.md\tAI/修订.md',
+      '@2026-07-25T08:00:00+08:00',
+      'R100\tAI/修订.md\tAI/改名.md',
+    ].join('\n'),
+  )
   const old = noteDates({ source: 'AI/改名.md' }, records)
   const recent = noteDates({ source: 'AI/新文.md' }, records)
   assert.equal(old.published, '2026-07-23T08:00:00+08:00')
@@ -114,7 +134,10 @@ test('每篇正文均可直接阅读，目录覆盖二级标题', () => {
     const { doc } = pages.get(route)
     const [article] = find(doc, 'article')
     assert.ok(article, route)
-    assert.ok(find(doc, 'a', 'return').some(a => attr(a, 'href') === '/notes/'), `${route} 缺少返回笔记目录的链接`)
+    assert.ok(
+      find(doc, 'a', 'return').some(a => attr(a, 'href') === '/notes/'),
+      `${route} 缺少返回笔记目录的链接`,
+    )
     assert.equal(find(doc, 'h1').length, 1, route)
     const [prose] = find(article, null, 'prose')
     assert.ok(prose && text(prose).trim(), route)
@@ -158,11 +181,20 @@ test('Markdown 相对路径和双链指向站内文章，公式与图表已静�
   assert.ok(links('rag-index').includes('/notes/bm25/'))
   assert.ok(links('agent-architecture').includes('/notes/claude-code/'))
   const formulas = find(prose('bm25'), 'math')
-  assert.ok(formulas.some(node => attr(node, 'display') === 'block'), '缺少 BM25 评分公式')
-  assert.ok(formulas.some(node => attr(node, 'display') !== 'block'), '缺少行内公式')
+  assert.ok(
+    formulas.some(node => attr(node, 'display') === 'block'),
+    '缺少 BM25 评分公式',
+  )
+  assert.ok(
+    formulas.some(node => attr(node, 'display') !== 'block'),
+    '缺少行内公式',
+  )
   const images = find(prose('rag-overview'), 'img')
   const overview = images.find(img => /全链路/.test(attr(img, 'alt')))
   assert.ok(overview && attr(overview, 'src').startsWith('/'), '缺少本地 RAG 全链路图解')
-  assert.ok(images.some(img => /\.svg$/.test(attr(img, 'src'))), '缺少流程图')
+  assert.ok(
+    images.some(img => /\.svg$/.test(attr(img, 'src'))),
+    '缺少流程图',
+  )
   for (const img of images) assert.equal(attr(img, 'loading'), 'lazy')
 })

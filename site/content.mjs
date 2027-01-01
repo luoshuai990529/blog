@@ -5,13 +5,24 @@ import { md, contentFile, prepareMedia } from './markdown.mjs'
 import originalSlugs from './slugs.json' with { type: 'json' }
 
 const slugs = new Map(Object.entries(originalSlugs))
-const slugify = text => text.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '')
-const plain = tokens => tokens.map(t => t.type.endsWith('break') ? ' ' : t.content).join('').trim()
+const slugify = text =>
+  text
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '')
+const plain = tokens =>
+  tokens
+    .map(t => (t.type.endsWith('break') ? ' ' : t.content))
+    .join('')
+    .trim()
 
 async function readPost(source) {
-  const file = (await readFile(await contentFile(source), 'utf8')).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n')
+  const file = (await readFile(await contentFile(source), 'utf8'))
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n')
   const front = file.match(/^---\n([\s\S]*?)\n---(?:\n|$)/)
-  const meta = front ? parseYaml(front[1]) ?? {} : {}
+  const meta = front ? (parseYaml(front[1]) ?? {}) : {}
   if (meta.draft || meta.published === false) return
 
   const stem = path.basename(source, '.md')
@@ -22,7 +33,7 @@ async function readPost(source) {
   const body = file.slice(front?.[0].length ?? 0)
   const tokens = md.parse(body, {})
   const titleIndex = tokens.findIndex(t => t.type === 'heading_open' && t.tag === 'h1')
-  const title = titleIndex < 0 ? meta.title ?? stem : plain(tokens.splice(titleIndex, 3)[1].children)
+  const title = titleIndex < 0 ? (meta.title ?? stem) : plain(tokens.splice(titleIndex, 3)[1].children)
   const ids = new Set()
   const toc = []
   let description, intro
@@ -61,12 +72,17 @@ async function readPost(source) {
   }
   const count = body.match(/\p{Script=Han}|[\p{Script=Latin}\d]+/gu)?.length || 0
   const post = {
-    slug, url: '/notes/' + encodeURIComponent(slug) + '/', title,
+    slug,
+    url: '/notes/' + encodeURIComponent(slug) + '/',
+    title,
     category: path.dirname(source).split('/')[1] ?? 'AI',
-    tags: (meta.tags ?? []).map(String), minutes: Math.max(1, Math.ceil(count / 400)),
-    published: meta.published === true ? meta.date : meta.published ?? meta.date,
+    tags: (meta.tags ?? []).map(String),
+    minutes: Math.max(1, Math.ceil(count / 400)),
+    published: meta.published === true ? meta.date : (meta.published ?? meta.date),
     updated: meta.updated,
-    description, source, toc,
+    description,
+    source,
+    toc,
   }
   return { post, tokens, ids, names: [stem, title, ...(meta.aliases ?? [])] }
 }
@@ -116,8 +132,10 @@ export async function loadPosts(outDir) {
   const pages = (await Promise.all(sources.sort().map(readPost))).filter(Boolean)
   resolveLinks(pages)
   await mkdir(path.join(outDir, 'media'), { recursive: true })
-  return Promise.all(pages.map(async ({ post, tokens }) => {
-    await prepareMedia(tokens, post, outDir)
-    return { ...post, html: md.renderer.render(tokens, md.options, {}) }
-  }))
+  return Promise.all(
+    pages.map(async ({ post, tokens }) => {
+      await prepareMedia(tokens, post, outDir)
+      return { ...post, html: md.renderer.render(tokens, md.options, {}) }
+    }),
+  )
 }

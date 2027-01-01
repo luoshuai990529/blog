@@ -1,0 +1,7 @@
+site/**/*.js text eol=lf
+site/**/*.mjs text eol=lf
+site/**/*.css text eol=lf
+site/**/*.json text eol=lf
+/eslint.config.js text eol=lf
+/package.json text eol=lf
+/.prettierrc.json text eol=lf
